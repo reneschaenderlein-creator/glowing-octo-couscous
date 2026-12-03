@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Klar im Kopf: kooperatives Lernspiel für Kinder von 8 bis 14 Jahren. Entscheidungen fürs Leben.">
+<title>Klar im Kopf – Entscheidungen fürs Leben</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FBF4E4,#121a2b);--ink:light-dark(#1F3A6B,#EFE5D2);--soft:light-dark(#EFE5D2,#1b2640);--peach:light-dark(#F2C9A0,#7a4f2c);--sage:light-dark(#A9C8B0,#3e6149);--sun:#F4B740;--card:light-dark(#FFFDF7,#22304f);--rule:light-dark(#E5DCCB,#2d3a5a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.08;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(40px,6vw,64px)}
+h2{font-size:clamp(30px,4vw,42px);margin-bottom:18px}
+h3{font-size:22px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:62ch}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1200px;margin:0 auto}
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding-block:18px}
+.logo{font-family:Fredoka,sans-serif;font-size:24px;font-weight:600;text-decoration:none}
+.logo span{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--sun);margin-right:8px}
+nav ul{display:flex;flex-wrap:wrap;gap:6px 20px;list-style:none;margin:0;padding:0;font-weight:700}
+nav ul a{text-decoration:none}
+nav ul a:hover{text-decoration:underline}
+.hero{display:grid;gap:40px;align-items:center;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.lead{font-size:20px;margin:18px 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:14px 22px;border-radius:14px;font-weight:800;text-decoration:none;border:2px solid var(--ink)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-1px)}
+.table{background:var(--sage);border-radius:28px;padding:clamp(18px,3vw,36px);position:relative}
+.sit{background:var(--card);border-radius:18px;padding:22px 24px;box-shadow:0 3px 0 var(--rule);max-width:440px;margin:0 auto 22px}
+.sit small{font-weight:800;color:color-mix(in srgb,var(--ink) 70%,transparent)}
+.sit p{font-family:Fredoka,sans-serif;font-size:clamp(20px,2.4vw,26px);font-weight:500;line-height:1.25;margin:8px 0 10px}
+.sit em{font-style:normal;font-weight:800}
+.fan{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.ans{background:var(--card);border-radius:14px;padding:12px 6px 14px;text-align:center;font-weight:800;font-size:14px;border-top:8px solid var(--c)}
+.ans:nth-child(odd){transform:rotate(-2deg)}
+.ans:nth-child(even){transform:rotate(2deg) translateY(6px)}
+.ans svg{display:block;margin:0 auto 6px;width:30px;height:30px}
+.tagline{margin-top:20px;text-align:center;font-weight:800}
+.soft{background:var(--soft)}
+.steps{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));counter-reset:s}
+.step{background:var(--card);border-radius:20px;padding:22px}
+.step b{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--peach);font-family:Fredoka,sans-serif;font-size:20px;margin-bottom:12px}
+.who{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.who div{border-left:6px solid var(--sage);padding:4px 0 4px 18px}
+.who .price{font-weight:800}
+.areas{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.area{border-radius:22px;padding:24px;background:var(--card);border:2px solid var(--rule)}
+.area.now{background:var(--peach);border-color:var(--peach)}
+.pill{display:inline-block;font-size:14px;font-weight:800;padding:3px 10px;border-radius:99px;background:var(--bg);margin-bottom:12px}
+.facts{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.facts ul{margin:0;padding-left:20px}
+.facts li{margin-bottom:8px}
+.cta{background:var(--ink);color:var(--bg);border-radius:28px;padding:clamp(24px,4vw,48px);display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:center}
+.cta .btn{border-color:var(--bg);background:var(--bg);color:var(--ink)}
+.note{font-size:14px;opacity:.85}
+footer{font-size:15px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:600px){.fan{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.ans{font-size:12px;padding:10px 2px 12px}.ans svg{width:24px;height:24px}}
+@media(prefers-reduced-motion:reduce){.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<header class="band" style="padding-block:0">
+  <div class="wrap">
+    <nav aria-label="Hauptnavigation">
+      <a class="logo" href="#top"><span></span>Klar im Kopf</a>
+      <ul>
+        <li><a href="#spiel">Das Spiel</a></li>
+        <li><a href="#fuer-wen">Für wen</a></li>
+        <li><a href="#bereiche">Bereiche</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="band">
+    <div class="wrap hero">
+      <div>
+        <h1>Entscheidungen fürs Leben.</h1>
+        <p class="lead">Klar im Kopf ist ein kooperatives Lernspiel für Kinder von 8 bis 14 Jahren. Gemeinsam schauen wir auf echte Alltagssituationen, wählen einen Weg und reden darüber. Es gibt kein richtig oder falsch, und alle gewinnen zusammen.</p>
+        <div class="btns">
+          <a class="btn main" href="#kontakt">Spieltest anfragen</a>
+          <a class="btn" href="#spiel">So funktioniert's</a>
+        </div>
+      </div>
+      <div class="table" role="img" aria-label="Eine Situationskarte mit fünf Antwortkarten darunter">
+        <div class="sit">
+          <small>Situationskarte · Digitaler Raum</small>
+          <p>Ein Foto von dir wird in der Klassengruppe geteilt. Niemand hat dich gefragt.</p>
+          <em>Was könnte jetzt helfen?</em>
+        </div>
+        <div class="fan" id="fan"></div>
+        <div class="tagline">Fünf Wege. Alle sind erlaubt.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band soft" id="spiel">
+    <div class="wrap">
+      <h2>Eine Runde in drei Schritten</h2>
+      <div class="steps">
+        <div class="step"><b>1</b><h3>Situation lesen</h3><p>Eine Karte zeigt eine Szene vom Schulhof, aus dem Klassenzimmer, von zuhause oder aus dem Netz.</p></div>
+        <div class="step"><b>2</b><h3>Verdeckt entscheiden</h3><p>Alle wählen still eine von fünf Antwortkarten: Mutig, Hilfe holen, Beobachten, Trösten oder Rückzug.</p></div>
+        <div class="step"><b>3</b><h3>Gemeinsam reden</h3><p>Die Karten werden aufgedeckt. Jede und jeder sagt kurz, warum. Passende Paare stärken den Zusammenhalt der Gruppe.</p></div>
+      </div>
+      <p style="margin-top:22px">2 bis 4 Kinder, eine erwachsene Begleitung, etwa 20 bis 30 Minuten. „Weiter“ sagen ist immer okay, und niemand muss etwas Persönliches erzählen.</p>
+    </div>
+  </section>
+
+  <section class="band" id="fuer-wen">
+    <div class="wrap">
+      <h2>Für wen Klar im Kopf gemacht ist</h2>
+      <div class="who">
+        <div><h3>Familien</h3><p>Ein Spieleabend, nach dem ihr mehr miteinander redet. Ohne Belehrung, mit echtem Spiel.</p></div>
+        <div><h3>Schulen und Horte</h3><p>Ein fertiges Format für Klassenrat, Sozialkompetenz und Schulsozialarbeit.</p><p class="price">Pilotrunde ab 50 €</p></div>
+        <div><h3>Träger und Beratung</h3><p>Kooperativ, ohne richtige Antworten, mit klaren Regeln für Kinderschutz und Datensparsamkeit.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band soft" id="bereiche">
+    <div class="wrap">
+      <h2>Eine Marke, drei Bereiche</h2>
+      <div class="areas">
+        <div class="area now"><span class="pill">Jetzt in der Pilotphase</span><h3>Das Spiel</h3><p>Das kooperative Lernspiel mit 180 Karten und vier Rollen, dazu moderierte Runden für Schulen und Einrichtungen.</p></div>
+        <div class="area"><span class="pill">In Vorbereitung</span><h3>MINT</h3><p>Lernen in Mathematik, Informatik, Naturwissenschaft und Technik, mit derselben Idee: gemeinsam ausprobieren und darüber sprechen. Mehr dazu folgt bald.</p></div>
+        <div class="area"><span class="pill">Später</span><h3>Mobility Hub</h3><p>Lernen unterwegs. Wir starten diesen Bereich erst, wenn Sicherheit, Haftung und Finanzierung sauber geprüft sind.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="stand">
+    <div class="wrap facts">
+      <div>
+        <h2>Wo wir ehrlich stehen</h2>
+        <p>Wir versprechen keine Wirkung, die noch niemand gemessen hat. Das hier ist belegt:</p>
+        <ul>
+          <li>Vollständig spielbare Pilotfassung, auch in leichter Sprache</li>
+          <li>Erste bezahlte Pilotrunde an einer Schule</li>
+          <li>Herstellerangebote für eine erste Auflage</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Wer dahintersteht</h2>
+        <p>René Schänderlein kommt aus der Industriemechanik und dem Maschinen-Service. Er zerlegt komplexe Situationen und macht daraus praktische Systeme. Mit Klar im Kopf macht er das für Kinder: Situation lesen, Möglichkeiten sehen, gemeinsam entscheiden.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="kontakt" style="padding-top:0">
+    <div class="wrap cta">
+      <div>
+        <h2>Mitspielen, testen, mitmachen</h2>
+        <p>Wir suchen Schulen und Einrichtungen für Testrunden, Fachleute aus der Pädagogik und Partner, die Klar im Kopf mit uns groß machen wollen.</p>
+      </div>
+      <div>
+        <a class="btn" href="#kontakt">Spieltest anfragen</a>
+        <p class="note" style="margin-top:14px">Kontaktmöglichkeit folgt in Kürze.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band" style="padding-block:24px">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;width:100%">
+    <span>© 2026 Klar im Kopf · René Schänderlein</span>
+    <span>Impressum und Datenschutz folgen</span>
+  </div>
+</footer>
+
+<script>
+{
+  const answers=[
+    ['Mutig','#F4B740','M15 4l3 7 7 1-5 5 1 8-6-4-6 4 1-8-5-5 7-1z'],
+    ['Hilfe holen','#E98A6A','M6 16h6l3-8 3 16 3-8h5'],
+    ['Beobachten','#7FA6D9','M3 15c4-7 20-7 24 0-4 7-20 7-24 0zM15 11a4 4 0 110 8 4 4 0 010-8z'],
+    ['Trösten','#D98AB0','M15 26C4 18 4 8 10 7c3 0 5 3 5 3s2-3 5-3c6 1 6 11-5 19z'],
+    ['Rückzug','#8DB89A','M8 24V9a7 7 0 0114 0v15zM15 18v3']
+  ];
+  const fan=document.getElementById('fan');
+  fan.innerHTML=answers.map(([n,c,d])=>`<div class="ans" style="--c:${c}"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="${d}" fill="none" stroke="${c}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg>${n}</div>`).join('');
+}
+</script>
+
+</body>
+</html>
