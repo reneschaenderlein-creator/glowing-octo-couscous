@@ -3,9 +3,8 @@
 Statische Homepage (eine Datei: `index.html`), kostenlos gehostet über GitHub Pages.
 
 ## Einschalten (einmalig)
-1. Diesen Pull Request mergen.
-2. Im Repository: Settings → Pages → „Deploy from a branch“ → Branch `main`, Ordner `/ (root)` → Save.
-3. Nach 1–2 Minuten ist die Seite unter `https://reneschaenderlein-creator.github.io/glowing-octo-couscous/` erreichbar.
+1. Im Repository: Settings → Pages → „Deploy from a branch“ → Branch `claude/project-thread-o5ow9j`, Ordner `/ (root)` → Save.
+2. Nach 1–2 Minuten ist die Seite unter `https://reneschaenderlein-creator.github.io/glowing-octo-couscous/` erreichbar.
 
 ## Eigene Domain (kostenlos verbinden)
 Settings → Pages → „Custom domain“ eintragen, dann beim Domain-Anbieter DNS setzen:
