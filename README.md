@@ -1,4 +1,4 @@
-# Klar im Kopf – Homepage
+# KlarKopfBildung – Homepage
 
 Statische Homepage (eine Datei: `index.html`), kostenlos gehostet über GitHub Pages. Schriften liegen lokal unter `fonts/` (kein Google-Fonts-Abruf). Rechtstexte: `impressum.html`, `datenschutz.html`.
 
