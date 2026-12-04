@@ -1,6 +1,6 @@
 # Klar im Kopf – Homepage
 
-Statische Homepage (eine Datei: `index.html`), kostenlos gehostet über GitHub Pages.
+Statische Homepage (eine Datei: `index.html`), kostenlos gehostet über GitHub Pages. Schriften liegen lokal unter `fonts/` (kein Google-Fonts-Abruf). Rechtstexte: `impressum.html`, `datenschutz.html`.
 
 ## Einschalten (einmalig)
 1. Im Repository: Settings → Pages → „Deploy from a branch“ → Branch `claude/project-thread-o5ow9j`, Ordner `/ (root)` → Save.
