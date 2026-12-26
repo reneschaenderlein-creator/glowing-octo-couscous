@@ -14,7 +14,7 @@ Dann `http://localhost:8000/` öffnen.
 
 Es gibt keine automatischen Tests. Nach Änderungen im Browser prüfen:
 
-- alle drei Seiten bei etwa 375 px und 1280 px Breite, ohne horizontales Scrollen
+- alle Seiten bei etwa 375 px und 1280 px Breite, ohne horizontales Scrollen
 - heller und dunkler Modus
 - keine 404 im Netzwerk-Tab (vor allem Schriften), keine Fehler in der Konsole
 - auf der Startseite erscheinen fünf Antwortkarten (per JavaScript erzeugt)
@@ -27,13 +27,14 @@ GitHub Pages liefert laut README direkt aus dem Branch `claude/project-thread-o5
 
 - `index.html`: Startseite mit eigenem `<style>` und einem Skript am Ende, das die Antwortkarten in `#fan` einsetzt
 - `impressum.html`, `datenschutz.html`: Rechtstexte, jeweils mit eigener Kopie der Grundstile
+- `schule.html`, `ausbildung.html`: Landingpages (Entwurf, `noindex`, von der Startseite nicht verlinkt), gemeinsame Stile in `landing.css`
 - `fonts/`: Fredoka (Überschriften) und Nunito (Text) als woff2, eingebunden über `fonts.css`; `url()` darin ist relativ zu `fonts/`
 - `.nojekyll`: schaltet Jekyll auf GitHub Pages ab
 
 ## Konventionen
 
 - Texte auf Deutsch. Die Marke heißt „KlarKopfBildung“, das Spiel „Klar im Kopf“.
-- Farben nur über die CSS-Variablen in `:root`, je mit `light-dark(hell, dunkel)`. Ausnahme: die Kartenfarben im Skript. `--bg` und `--ink` stehen in allen drei HTML-Dateien und müssen gleich bleiben.
+- Farben nur über die CSS-Variablen in `:root`, je mit `light-dark(hell, dunkel)`. Ausnahme: die Kartenfarben im Skript. `--bg` und `--ink` stehen in `index.html`, beiden Rechtstexten und `landing.css` und müssen gleich bleiben.
 - Nichts von externen Servern laden, keine Cookies, kein Tracking: Die Datenschutzerklärung sagt das zu. Ändert sich daran etwas, muss sie mit angepasst werden.
 - Interne Links relativ, denn die Seite liegt unter einem Unterpfad (`/glowing-octo-couscous/`).
 - Barrierefreiheit erhalten: `aria-label`, `aria-hidden` bei Schmuck-SVGs, `prefers-reduced-motion`.
