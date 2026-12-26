@@ -10,5 +10,3 @@ Statische Homepage (eine Datei: `index.html`), kostenlos gehostet über GitHub P
 Settings → Pages → „Custom domain“ eintragen, dann beim Domain-Anbieter DNS setzen:
 - für `www.deinedomain.de`: CNAME auf `reneschaenderlein-creator.github.io`
 - für `deinedomain.de`: A-Records auf 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153
-
-Vor dem öffentlichen Betrieb fehlen noch: Impressum, Datenschutzerklärung, Kontaktadresse.
