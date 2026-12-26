@@ -27,7 +27,7 @@ GitHub Pages liefert laut README direkt aus dem Branch `claude/project-thread-o5
 
 - `index.html`: Startseite mit eigenem `<style>` und einem Skript am Ende, das die Antwortkarten in `#fan` einsetzt
 - `impressum.html`, `datenschutz.html`: Rechtstexte, jeweils mit eigener Kopie der Grundstile
-- `schule.html`, `ausbildung.html`: Landingpages (Entwurf, `noindex`, von der Startseite nicht verlinkt), gemeinsame Stile in `landing.css`
+- `schule.html`, `ausbildung.html`: Landingpages, verlinkt unter „Für wen“ auf der Startseite, gemeinsame Stile in `landing.css`
 - `fonts/`: Fredoka (Überschriften) und Nunito (Text) als woff2, eingebunden über `fonts.css`; `url()` darin ist relativ zu `fonts/`
 - `.nojekyll`: schaltet Jekyll auf GitHub Pages ab
 
