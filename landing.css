@@ -1,7 +1,8 @@
 /* Gemeinsame Stile für schule.html, ausbildung.html und familie.html. Farben wie in index.html. */
 :root{color-scheme:light dark;--bg:light-dark(#FBF4E4,#121a2b);--ink:light-dark(#1F3A6B,#EFE5D2);--soft:light-dark(#EFE5D2,#1b2640);--peach:light-dark(#F2C9A0,#7a4f2c);--sage:light-dark(#A9C8B0,#3e6149);--sun:#F4B740;--card:light-dark(#FFFDF7,#22304f);--rule:light-dark(#E5DCCB,#2d3a5a);--accent:var(--sage)}
 .ausbildung{--accent:var(--peach)}
-.familie{--accent:light-dark(#F7D98B,#6b5420)}
+/* Aktuelle Farbpalette (Petrol, Mint, Salbei, Navy auf Weiß), bisher nur auf der Familienseite */
+.familie{--petrol:#1B6E6A;--mint:#5CC2A0;--aqua:#86CBC6;--salbei:#A9D6A5;--on:#fff;--bg:light-dark(#fff,#10182f);--ink:light-dark(#1E2A5A,#D3ECEC);--soft:light-dark(#EEF8F7,#172243);--card:light-dark(#fff,#1e2b52);--rule:light-dark(#A9D6A5,#33507a);--sun:light-dark(#1B6E6A,#5CC2A0);--accent:light-dark(#86CBC6,#1B6E6A);--table:light-dark(#D3ECEC,#1a3a4c)}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;margin:0}
 h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;letter-spacing:-.01em;margin:0;text-wrap:balance}
@@ -51,3 +52,10 @@ ul.plain li{margin-bottom:8px}
 .cta .btn{border-color:var(--bg);background:var(--bg);color:var(--ink);margin-top:8px}
 .cta .note{font-size:15px;margin:14px 0 0}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:15px}
+.familie .table{background:var(--table)}
+.familie .sit{background:var(--petrol);color:var(--on)}
+.familie .cards .sit{border-top:0}
+.familie .btn.main{background:var(--petrol);border-color:var(--petrol);color:var(--on)}
+.familie .cta{background:var(--petrol);color:var(--on)}
+.familie .cta .btn{background:var(--on);border-color:var(--on);color:var(--petrol)}
+.familie .cta :focus-visible{outline-color:var(--on)}
