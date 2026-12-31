@@ -11,7 +11,7 @@ Settings → Pages → „Custom domain“ eintragen, dann beim Domain-Anbieter 
 - für `www.deinedomain.de`: CNAME auf `reneschaenderlein-creator.github.io`
 - für `deinedomain.de`: A-Records auf 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153
 
-Danach die alte Adresse in `sitemap.xml` und im `<head>` von `index.html`, `schule.html` und `ausbildung.html` ersetzen (Canonical-Link, `og:url`, `og:image`).
+Danach die alte Adresse in `sitemap.xml` und im `<head>` von `index.html`, `schule.html`, `ausbildung.html` und `familie.html` ersetzen (Canonical-Link, `og:url`, `og:image`).
 
 ## Vorschau für geteilte Links
 Facebook, LinkedIn und andere lesen Titel, Text und Bild aus den `og:`-Angaben im `<head>`. Die Adressen darin müssen vollständig sein. Die Bilder liegen unter `vorschau/`, je Seite eines mit 1200 × 630 px.
