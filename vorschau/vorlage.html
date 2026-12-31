@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Vorlage für Vorschaubilder – KlarKopfBildung</title>
+<!-- Erzeugt die Bilder für geteilte Links (og:image), 1200 × 630 px. Anleitung im README. -->
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{--bg:#FBF4E4;--ink:#1F3A6B;--peach:#F2C9A0;--sage:#A9C8B0;--sun:#F4B740;--card:#FFFDF7;--accent:var(--sage)}
+*{box-sizing:border-box}
+body{margin:0;width:1200px;height:630px;overflow:hidden;background:var(--bg);color:var(--ink);font:700 30px/1.3 Nunito,sans-serif;display:grid;grid-template-columns:600px 600px}
+.text{padding:56px 24px 56px 64px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}
+.logo,h1,.sit p{font-family:Fredoka,sans-serif;font-weight:600}
+.logo{font-size:38px}
+.logo i{display:inline-block;width:24px;height:24px;border-radius:50%;background:var(--sun);margin-right:12px}
+h1{font-size:var(--h1,68px);line-height:1.06;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.edition{background:var(--accent);border-radius:99px;padding:8px 26px;font-weight:800}
+.table{background:var(--accent);display:grid;place-items:center;position:relative}
+.sit{background:var(--card);color:var(--kartentext,inherit);border-radius:28px;padding:44px;width:480px;transform:rotate(-2deg)}
+.sit p{font-size:46px;line-height:1.18;margin:0 0 28px}
+.ans{position:absolute;width:172px;height:220px;background:var(--card);border-radius:22px;border-top:14px solid var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-weight:800;font-size:26px;box-shadow:0 4px 0 #1f3a6b22}
+.ans svg{width:84px;height:84px}
+</style>
+</head>
+<body>
+<div class="text"><div class="logo"><i></i>KlarKopfBildung</div><h1></h1><div class="edition"></div></div>
+<div class="table"></div>
+<script>
+// Neue Seite: hier einen Eintrag ergänzen, dann vorlage.html#name als Bild speichern.
+const seiten={
+  start:{titel:'Entscheidungen fürs Leben.',zeile:'Klar im Kopf · Das Lernspiel'},
+  schule:{titel:'Was könnten wir tun?',zeile:'Klar im Kopf · Schule'},
+  ausbildung:{titel:'Was sagst du, wenn in der Übergabe etwas fehlt?',zeile:'Klar im Kopf · Ausbildung',groesse:'60px',farbe:'var(--peach)',
+    karte:['In der Übergabe fehlt der Status eines Auftrags.','Was machst du als Nächstes?']},
+  familie:{titel:'Was würdest du tun?',zeile:'Klar im Kopf · Familie',farbe:'#D3ECEC',
+    farben:{'--bg':'#fff','--ink':'#1E2A5A','--sun':'#1B6E6A','--card':'#1B6E6A','--kartentext':'#fff'},
+    karte:['Ein Familienmitglied kommt ungefragt ins Zimmer.','Was könnte jetzt helfen?']}
+};
+// Karten wie auf der Startseite: Name, Farbe, Symbol, dazu Position und Drehung
+const karten=[
+  ['Mutig','#F4B740','M15 4l3 7 7 1-5 5 1 8-6-4-6 4 1-8-5-5 7-1z',26,66,-4],
+  ['Hilfe holen','#E98A6A','M6 16h6l3-8 3 16 3-8h5',214,44,2],
+  ['Beobachten','#7FA6D9','M3 15c4-7 20-7 24 0-4 7-20 7-24 0zM15 11a4 4 0 110 8 4 4 0 010-8z',402,68,4],
+  ['Trösten','#D98AB0','M15 26C4 18 4 8 10 7c3 0 5 3 5 3s2-3 5-3c6 1 6 11-5 19z',118,330,-3],
+  ['Rückzug','#8DB89A','M8 24V9a7 7 0 0114 0v15zM15 18v3',310,340,4]
+];
+const s=seiten[location.hash.slice(1)]||seiten.start;
+document.querySelector('h1').textContent=s.titel;
+document.querySelector('.edition').textContent=s.zeile;
+if(s.farbe)document.body.style.setProperty('--accent',s.farbe);
+for(const [n,w] of Object.entries(s.farben||{}))document.body.style.setProperty(n,w);
+if(s.groesse)document.body.style.setProperty('--h1',s.groesse);
+document.querySelector('.table').innerHTML=s.karte
+  ?`<div class="sit"><p>${s.karte[0]}</p>${s.karte[1]}</div>`
+  :karten.map(([n,c,d,x,y,r])=>`<div class="ans" style="--c:${c};left:${x}px;top:${y}px;transform:rotate(${r}deg)"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="${d}" fill="none" stroke="${c}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg>${n}</div>`).join('');
+</script>
+</body>
+</html>
